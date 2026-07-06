@@ -133,16 +133,21 @@ function noderefcreate_autocomplete_validate($element, &$form_state, $form) {
           }
         }
 
-        $newnode->uid = $user->uid;
-        $newnode->title = $value;
-        node_object_prepare($newnode);
-        $newnode->language = LANGUAGE_NONE;
-        $newnode->status = 1;
-        $newnode->promote = 0;
-        $newnode->comment = 0;
+        if (empty($newnode->type) || !node_access('create', $newnode->type)) {
+          form_error($element, t('%name: You do not have permission to create content of this type.', array('%name' => $instance['label'])));
+        }
+        else {
+          $newnode->uid = $user->uid;
+          $newnode->title = $value;
+          node_object_prepare($newnode);
+          $newnode->language = LANGUAGE_NONE;
+          $newnode->status = 1;
+          $newnode->promote = 0;
+          $newnode->comment = 0;
 
-        $newnode = node_submit($newnode);
-        node_save($newnode);
+          $newnode = node_submit($newnode);
+          node_save($newnode);
+        }
       }
     }
   } else {
