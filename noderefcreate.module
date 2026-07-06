@@ -147,6 +147,7 @@ function noderefcreate_autocomplete_validate($element, &$form_state, $form) {
 
           $newnode = node_submit($newnode);
           node_save($newnode);
+          $nid = $newnode->nid;
         }
       }
     }
